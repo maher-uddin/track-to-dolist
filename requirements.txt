@@ -1,2 +1,1 @@
 streamlit>=1.36,<2
-pymongo>=4.6,<5

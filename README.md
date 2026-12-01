@@ -52,17 +52,12 @@ Open the URL Vite prints (normally `http://localhost:5173`).
 
 ## Deploy to Streamlit Community Cloud
 
-This repo also includes a Streamlit version of the app (`streamlit_app.py`) that talks to MongoDB directly — no Express backend needed.
+This repo also includes a Streamlit version of the app (`streamlit_app.py`) that stores tasks in a local SQLite database (`tasks.db`) — no backend or external database needed.
 
 1. Push this repo to GitHub.
 2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app** → select the repo, main file `streamlit_app.py`, branch `main`.
-3. In the app's **Settings → Secrets**, add your MongoDB connection string:
 
-```toml
-MONGO_URI = "mongodb+srv://<user>:<password>@<cluster>.mongodb.net/taskflow"
-```
-
-> **Note:** Streamlit Cloud cannot reach a MongoDB running on `localhost`. For the hosted app you need a cloud MongoDB — a free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) cluster works. For local development the app defaults to `mongodb://127.0.0.1:27017/taskflow`.
+> **Note:** Streamlit Community Cloud has an ephemeral filesystem — `tasks.db` is recreated on each deploy/restart, so data does not persist between deployments. For persistent cloud storage, switch back to MongoDB Atlas or another hosted database.
 
 ## Notes
 - The frontend expects the backend at `http://localhost:5000` by default.
